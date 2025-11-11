@@ -1,0 +1,16 @@
+[Unit]
+Description=Finance News Instagram Bot Scheduler
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+WorkingDirectory=/path/to/finance-news-bot
+ExecStart=/usr/bin/python3 /path/to/finance-news-bot/scheduler.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/path/to/finance-news-bot/output/logs/service.log
+StandardError=append:/path/to/finance-news-bot/output/logs/service_error.log
+
+[Install]
+WantedBy=multi-user.target
